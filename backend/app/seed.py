@@ -688,6 +688,8 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '负责人': '字段映射样例3',
   '生效版本': '字段映射样例3',
   '附注': '字段映射样例3'}],
+    "mapreceipt": [],
+    "maptrial": [],
     "threshold": [{'id': 1,
   'status': '草稿',
   'pending': True,

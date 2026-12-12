@@ -20,9 +20,14 @@ class ReportService(BaseModuleService):
     NEGATIVE_ACTIONS = ["撤回记录"]
 
     def generate_pipeline_report(
-        self, task_ref: str, rule_results: list[dict[str, Any]]
+        self,
+        task_ref: str,
+        rule_results: list[dict[str, Any]],
+        *,
+        status: str = "已确认",
+        metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """根据管道规则执行结果生成校验报告。"""
+        """根据管道规则执行结果生成校验报告；metadata 记录源列与映射回执。"""
         total = len(rule_results)
         passed = sum(1 for r in rule_results if r.get("passed"))
         failed = total - passed
@@ -38,9 +43,11 @@ class ReportService(BaseModuleService):
                 "负责人": "pipeline",
                 "生效版本": "1.0",
                 "附注": f"管道生成: 通过{passed}/{total}",
-                "status": "已确认",
-                "pending": False,
+                "status": status,
+                "pending": status != "已确认",
                 "abnormal": failed > 0,
             }
+            if metadata:
+                report.update(metadata)
             rows.append(report)
             return {"ok": True, "report": report, "passed": passed, "failed": failed}
